@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jake Gatsik</title>
+<meta name="claude:search" content="Personal website of Jake Gatsik, a high school student in New York, Class of 2029. Visitors move between Home, About, Resume, Activities, Blog and Contact from the top menu. Light bento-grid design with rounded white cards on soft grey, one black card and one orange card per page. A student portfolio or personal homepage.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: a bento grid. Twelve columns of rounded cards on a soft grey ground; each page gets one black card and one orange card. */
+  color-scheme:light;
+  --bg:#f1f2f4;--card:#ffffff;--ink:#111111;--soft:#3d4047;--muted:#5c5f66;--accent:#ff6b35;--line:#d5d8de;--dash:#8c909a;
+  --font:Manrope,"Helvetica Neue",Arial,sans-serif;--r:1.75rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}h1,h2,h3{text-wrap:balance}a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:.5rem}
+.wrap{width:min(100% - 2rem,73.75rem);margin-inline:auto}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem}
+.card{grid-column:span 12;min-width:0;display:flex;flex-direction:column;gap:1rem;padding:1.75rem;border-radius:var(--r);background:var(--card)}
+.card.dark{background:var(--ink);color:#fff}.card.accent{background:var(--accent)}.card.push{justify-content:space-between}
+.card.todo{background:none;border:2px dashed var(--dash)}
+.label{font-size:.8125rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dark .label{color:var(--accent)}.accent .label,.todo .label{color:var(--ink)}
+.big{font-size:1.875rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.soft{color:var(--soft)}.dark .soft{color:#dadada}.stack{display:flex;flex-direction:column;gap:.5rem}
+@media (min-width:36rem){.m6{grid-column:span 6}}
+@media (min-width:60rem){.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:1rem;top:-4rem;z-index:20;padding:.5rem .875rem;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{top:1rem}
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;padding-block:1.75rem 1rem}
+.brand{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.375rem;border-radius:999px;background:var(--card);font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:.125rem;padding:.25rem;border-radius:1.75rem;background:var(--card);font-size:.9375rem;font-weight:700}
+.nav a{padding:.6875rem .875rem;border-radius:999px;text-decoration:none;transition:background-color .2s,color .2s}
+.nav a:hover{background:var(--bg)}
+.nav a[aria-current="page"]{background:var(--ink);color:#fff}
+main{display:flex;flex-direction:column;gap:1rem}
+main:focus{outline:none}
+.js .page{display:none}
+.js .page.is-active{display:grid;animation:page-in .3s ease both}
+@keyframes page-in{from{opacity:.4}to{opacity:1}}
+</style>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header class="site-head wrap">
+  <a class="brand" href="#home">Jake Gatsik</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#resume">Resume</a>
+    <a href="#activities">Activities</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- ================= HOME ================= -->
+  <style>
+  .hero{min-height:23rem}
+  .name{font-size:clamp(3.25rem,7.4vw,6rem);line-height:.95;font-weight:800;letter-spacing:-.04em}
+  .name span{display:block}
+  .intro{max-width:33rem;font-size:1.1875rem}
+  .photo{position:relative;min-height:22rem;padding:0;overflow:hidden}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+  .go{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1.875rem;line-height:1.1;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+  .go i{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:1.375rem;transition:transform .2s}
+  .go:hover i{transform:translateX(4px)}
+  .more{align-self:flex-start;padding:.6875rem 0;font-weight:700;text-underline-offset:4px}
+  .fact{min-height:14rem}
+  #page-home .fact{justify-content:flex-start}
+  .seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.75rem}
+  .seasons li{display:flex;flex-direction:column;gap:.125rem;padding:1rem 1.125rem;border-radius:1.125rem;background:var(--bg)}
+  .seasons b{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+  </style>
+  <section class="page bento" id="page-home" data-page="home">
+    <div class="card dark push hero s6">
+      <p class="label">Class of 2029 · New York</p>
+      <div class="stack" style="gap:1rem">
+        <h1 class="name"><span>Jake</span><span>Gatsik</span></h1>
+        <p class="intro soft">I am a high school student in New York who has a rigorous schedule and is taking 2 AP classes, including AP Business. I'm in the FBLA club, play varsity football, and I work at a marina in the summer.</p>
+      </div>
+    </div>
+    <!-- PHOTO: to change the picture, replace photo.jpg (the file next to this one) with a new photo of the same name. -->
+    <div class="card photo m6 s3"><img src="photo.jpg" alt="Jake Gatsik" width="900" height="1200"></div>
+    <div class="card accent push m6 s3">
+      <p class="label">Start here</p>
+      <div class="stack">
+        <a class="go" href="#resume"><span>Read my resume</span><i aria-hidden="true">→</i></a>
+        <a class="more" href="#about">More about me</a>
+      </div>
+    </div>
+
+    <div class="card push fact m6 s3">
+      <h2 class="label">Sports</h2>
+      <div class="stack">
+        <p class="big">3 sports</p>
+        <p class="soft">I play varsity football in the fall, and I'm trying out for my high school's golf team. I also like to play lacrosse with my friends in my free time.</p>
+      </div>
+    </div>
+    <div class="card push fact m6 s3">
+      <h2 class="label">Business</h2>
+      <div class="stack">
+        <p class="big">FBLA</p>
+        <p class="soft">I joined this year, and I take AP Business too. Business is the subject I care about most. I want to study it in college and start a business of my own one day.</p>
+      </div>
+    </div>
+    <div class="card push fact m6 s3">
+      <h2 class="label">Work</h2>
+      <div class="stack">
+        <p class="big">Marina</p>
+        <p class="soft">I worked at a marina in the summer of 2026, helping boaters on the docks, answering customers' questions, and keeping the grounds clean.</p>
+      </div>
+    </div>
+    <div class="card push fact m6 s3">
+      <h2 class="label">Interests</h2>
+      <div class="stack">
+        <p class="big">Business</p>
+        <p class="soft">Is my main interest, along with researching, reading philosophy books, and playing Scrabble.</p>
+      </div>
+    </div>
+
+    <div class="card s7">
+      <h2 class="label">What I'm reading</h2>
+      <ul class="seasons">
+        <li><span class="label">Reading now</span><b>Modern Philosophy</b><span class="soft">2nd edition, edited by Roger Ariew and Eric Watkins</span></li>
+        <li><span class="label">Up next</span><b>Meditations</b><span class="soft">Marcus Aurelius</span></li>
+        <li><span class="label">Up next</span><b>The Wealth of Nations</b><span class="soft">Adam Smith</span></li>
+      </ul>
+    </div>
+    <div class="card push s5">
+      <h2 class="label">Email</h2>
+      <ul class="stack">
+        <li><a class="big" href="mailto:jake@gatsik.com" style="text-decoration:none;overflow-wrap:anywhere">jake@gatsik.com</a></li>
+        <li><a class="more" href="#contact" style="display:inline-block">More ways to reach me</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <style>
+  .pagehead{min-height:13rem;justify-content:flex-end}
+  .page-title{font-size:clamp(2.75rem,7vw,5rem);line-height:1;font-weight:800;letter-spacing:-.04em}
+  .lead{max-width:38rem;font-size:1.1875rem}
+  .prose{gap:.875rem}
+  .prose p{max-width:38rem}
+  .goal{display:flex;flex-direction:column;gap:.125rem;padding-top:.875rem;border-top:2px solid var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chips li{padding:.375rem .875rem;border-radius:999px;background:var(--bg);font-weight:700}
+  .tiles{display:inline-flex;gap:.375rem}
+  .tile{position:relative;display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:.625rem;background:var(--bg);border-bottom:3px solid var(--line);font-size:1.625rem;font-weight:800}
+  .tile small{position:absolute;right:.3125rem;bottom:.0625rem;font-size:.6875rem;font-weight:700;color:var(--muted)}
+  </style>
+  <section class="page bento" id="page-about" data-page="about">
+    <header class="card dark pagehead s8">
+      <h1 class="page-title">About</h1>
+      <p class="lead soft">I'm Jake Gatsik, a high school student in New York and a member of the Class of 2029.</p>
+    </header>
+    <div class="card accent push s4">
+      <h2 class="label">Where I'm headed</h2>
+      <ul class="stack" style="gap:.875rem">
+        <li class="goal"><span class="big">Study business</span><span>In college, after I graduate in 2029.</span></li>
+        <li class="goal"><span class="big">Start a business</span><span>One of my own, down the road.</span></li>
+      </ul>
+    </div>
+
+    <div class="card prose s7">
+      <h2 class="label">Who I am</h2>
+      <p>Business is the subject I care about most. I take AP Business, I joined FBLA this year, and I spent the summer of 2026 working at a marina, where I did dock work, helped customers and kept the grounds in shape.</p>
+      <p>Outside of class I play football and lacrosse for my school, and I golf on my own time. I also speak Spanish.</p>
+      <p>Right now I'm focused on doing well in school and learning as much as I can about business and money.</p>
+    </div>
+    <div class="card push s5">
+      <h2 class="label">Scrabble</h2>
+      <div class="stack" style="gap:.875rem">
+        <span class="tiles" role="img" aria-label="Letter tiles spelling JAKE: J is 8 points, A is 1, K is 5, E is 1">
+          <span class="tile" aria-hidden="true">J<small>8</small></span>
+          <span class="tile" aria-hidden="true">A<small>1</small></span>
+          <span class="tile" aria-hidden="true">K<small>5</small></span>
+          <span class="tile" aria-hidden="true">E<small>1</small></span>
+        </span>
+        <p class="soft">I play a lot of Scrabble. My first name is worth 15 points.</p>
+      </div>
+    </div>
+
+    <div class="card push s4">
+      <h2 class="label">In class</h2>
+      <ul class="chips">
+        <li>Math</li>
+        <li>AP Business</li>
+        <li>AP World History</li>
+      </ul>
+    </div>
+    <div class="card push m6 s4">
+      <h2 class="label">Team</h2>
+      <div class="stack">
+        <p class="big">Jets</p>
+        <p class="soft">I'm a New York Jets fan, win or lose.</p>
+      </div>
+    </div>
+    <div class="card push m6 s4">
+      <h2 class="label">Music</h2>
+      <div class="stack">
+        <p class="big">On repeat</p>
+        <p class="soft">Usually hip-hop and rap, pop, or rock and alternative.</p>
+      </div>
+    </div>
+
+    <div class="card push m6 s6">
+      <h2 class="label">Third sport</h2>
+      <div class="stack">
+        <p class="big">Golf</p>
+        <p class="soft">Played on my own time.</p>
+      </div>
+    </div>
+    <div class="card push m6 s6">
+      <h2 class="label">Languages</h2>
+      <div class="stack">
+        <p class="big">Español</p>
+        <p class="soft">I speak Spanish.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESUME ================= -->
+  <style>
+  .entry{display:flex;flex-direction:column;gap:.25rem}
+  .entry + .entry{padding-top:1rem;border-top:1px solid var(--line)}
+  .entry h3{font-size:1.1875rem;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .meta{color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
+  .dots{display:flex;flex-direction:column;gap:.25rem;margin-top:.375rem}
+  .dots li{position:relative;padding-left:1.125rem;max-width:38rem}
+  .dots li::before{content:"";position:absolute;left:0;top:.6em;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--accent)}
+  .tag{display:inline-block;margin-left:.375rem;padding:.125rem .625rem;border-radius:999px;background:var(--ink);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+  </style>
+  <section class="page bento" id="page-resume" data-page="resume">
+    <header class="card dark pagehead">
+      <h1 class="page-title">Resume</h1>
+      <p class="lead soft">Jake Gatsik. High school student, Class of 2029, New York.</p>
+    </header>
+
+    <div class="card s5">
+      <h2 class="label">Education</h2>
+      <div class="entry">
+        <h3>High school, New York</h3>
+        <p class="meta">Class of 2029</p>
+        <p>Coursework includes Math, AP Business and AP World History.</p>
+      </div>
+    </div>
+    <div class="card s7">
+      <h2 class="label">Experience</h2>
+      <div class="entry">
+        <h3>Summer staff, marina</h3>
+        <p class="meta">Summer 2026 · full season</p>
+        <ul class="dots">
+          <li>Worked the docks and helped boaters coming in and heading out.</li>
+          <li>Greeted customers and answered their questions.</li>
+          <li>Kept the docks and grounds clean and in order.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card s7">
+      <h2 class="label">Activities</h2>
+      <div class="entry">
+        <h3>Future Business Leaders of America (FBLA)</h3>
+        <p class="meta">Member · joined 2026–27</p>
+      </div>
+      <div class="entry">
+        <h3>Football and lacrosse</h3>
+        <p class="meta">School teams · fall and spring seasons</p>
+      </div>
+      <div class="entry">
+        <h3>Golf</h3>
+        <p class="meta">On my own time</p>
+      </div>
+    </div>
+    <div class="card accent push s5">
+      <h2 class="label">Languages</h2>
+      <div class="stack">
+        <p class="big">English</p>
+        <p class="big">Spanish</p>
+      </div>
+    </div>
+
+    <div class="card todo m6 s6">
+      <h2 class="label">Skills · to add</h2>
+      <p class="soft">Your skills go here, such as software you use and things you're good at.</p>
+    </div>
+    <div class="card todo m6 s6">
+      <h2 class="label">Awards · to add</h2>
+      <p class="soft">Your awards go here: the name of each award, who gave it and the year.</p>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVITIES ================= -->
+  <section class="page bento" id="page-activities" data-page="activities">
+    <header class="card dark pagehead">
+      <h1 class="page-title">Activities and awards</h1>
+      <p class="lead soft">One business club, two school teams and a third sport on the side.</p>
+    </header>
+
+    <div class="card accent push s7">
+      <h2 class="label">Club</h2>
+      <div class="stack">
+        <p class="big">Future Business Leaders of America</p>
+        <p>Member since the 2026–27 school year. FBLA is a student organization for people who want to work in or run a business.</p>
+      </div>
+    </div>
+    <div class="card todo s5">
+      <h2 class="label">Awards · to add</h2>
+      <p class="soft">Your awards go here: the name of each award, who gave it and the year.</p>
+    </div>
+
+    <div class="card push fact m6 s4">
+      <h2 class="label">Sport</h2>
+      <div class="stack">
+        <p class="big">Football <span class="tag">Fall</span></p>
+        <p class="soft">School team.</p>
+      </div>
+    </div>
+    <div class="card push fact m6 s4">
+      <h2 class="label">Sport</h2>
+      <div class="stack">
+        <p class="big">Lacrosse <span class="tag">Spring</span></p>
+        <p class="soft">School team.</p>
+      </div>
+    </div>
+    <div class="card push fact s4">
+      <h2 class="label">Sport</h2>
+      <div class="stack">
+        <p class="big">Golf</p>
+        <p class="soft">On my own time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <section class="page bento" id="page-blog" data-page="blog">
+    <header class="card dark pagehead s7">
+      <h1 class="page-title">Blog</h1>
+      <p class="lead soft">No posts yet. The first one is coming soon.</p>
+    </header>
+    <!-- To publish a post, copy this block above the "Post ideas" card and fill it in:
+    <article class="card prose">
+      <p class="label">Month Year</p>
+      <h2 class="big">Post title</h2>
+      <p>First paragraph.</p>
+      <p>Second paragraph.</p>
+    </article>
+    -->
+    <div class="card todo s5">
+      <h2 class="label">Post ideas · to add</h2>
+      <p class="soft">Starter ideas for a first post. Remove this card once you publish one.</p>
+      <ul class="dots" style="margin-top:0">
+        <li>What a summer working on the docks taught me</li>
+        <li>Why I joined FBLA</li>
+        <li>How I fit football, lacrosse and AP classes into one year</li>
+        <li>The most useful thing I've learned in AP Business so far</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <style>
+  .email{font-size:clamp(1.75rem,5.5vw,3.25rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;text-decoration:none;overflow-wrap:anywhere}
+  .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
+  .btn{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.375rem;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  </style>
+  <section class="page bento" id="page-contact" data-page="contact">
+    <header class="card dark pagehead">
+      <h1 class="page-title">Contact</h1>
+      <p class="lead soft">Email is the best way to reach me.</p>
+    </header>
+
+    <div class="card accent">
+      <h2 class="label">Email</h2>
+      <a class="email" id="email-text" href="mailto:jake@gatsik.com">jake@gatsik.com</a>
+      <div class="copy-row">
+        <button class="btn" type="button" id="copy-email">Copy email</button>
+        <output id="copy-status" aria-live="polite"></output>
+      </div>
+    </div>
+
+    <div class="card todo m6 s6">
+      <h2 class="label">LinkedIn · to add</h2>
+      <p class="soft">Your LinkedIn profile link goes here.</p>
+    </div>
+    <div class="card todo m6 s6">
+      <h2 class="label">Instagram · to add</h2>
+      <p class="soft">Your Instagram handle, or another social account, goes here.</p>
+    </div>
+  </section>
+
+</main>
+
+<style>
+.site-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem}
+.site-foot a{padding:.5rem 0;text-decoration:none}
+.site-foot a:hover{color:var(--ink)}
+</style>
+<footer class="site-foot wrap">
+  <span style="padding:.5rem 0">© 2026 Jake Gatsik</span>
+  <a href="#home">Back to home</a>
+</footer>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks=[].slice.call(document.querySelectorAll('.nav a'));
+  var main=document.getElementById('main');
+  var first=true;
+
+  // Show the page named in the address (#about, #resume ...), or Home.
+  function route(){
+    var want=location.hash.slice(1);
+    var page=pages.filter(function(p){return p.getAttribute('data-page')===want})[0]||pages[0];
+    pages.forEach(function(p){p.classList.toggle('is-active',p===page)});
+    navLinks.forEach(function(a){
+      if(a.getAttribute('href')==='#'+page.getAttribute('data-page'))a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    if(!first){
+      window.scrollTo(0,0);
+      var h=page.querySelector('h1');
+      if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+    }
+    first=false;
+  }
+  window.addEventListener('hashchange',route);
+  route();
+
+  document.getElementById('skip').addEventListener('click',function(e){
+    e.preventDefault();main.focus();
+  });
+
+  var copyBtn=document.getElementById('copy-email');
+  var status=document.getElementById('copy-status');
+  var email=document.getElementById('email-text');
+  copyBtn.addEventListener('click',function(){
+    var text=email.textContent.trim();
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents(email);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      status.textContent='Email selected. Press Ctrl+C or Cmd+C to copy it.';
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){status.textContent='Copied.'},fallback);
+    }else{fallback();}
+  });
+})();
+</script>
+</body>
+</html>
