@@ -84,6 +84,10 @@ main:focus{outline:none}
   .seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.75rem}
   .seasons li{display:flex;flex-direction:column;gap:.125rem;padding:1rem 1.125rem;border-radius:1.125rem;background:var(--bg)}
   .seasons b{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+  .links{display:flex;flex-direction:column}
+  .links a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem 1rem;padding:.75rem 0;border-top:1px solid var(--line);text-decoration:none}
+  .links b{font-size:1.125rem;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .links a:hover b{text-decoration:underline;text-underline-offset:4px}
   </style>
   <section class="page bento" id="page-home" data-page="home">
     <div class="card dark push hero s6">
@@ -137,14 +141,15 @@ main:focus{outline:none}
       <ul class="seasons">
         <li><span class="label">Reading now</span><b>Modern Philosophy</b><span class="soft">2nd edition, edited by Roger Ariew and Eric Watkins</span></li>
         <li><span class="label">Up next</span><b>Meditations</b><span class="soft">Marcus Aurelius</span></li>
-        <li><span class="label">Up next</span><b>The Wealth of Nations</b><span class="soft">Adam Smith</span></li>
+        <li><span class="label">After that</span><b>The Wealth of Nations</b><span class="soft">Adam Smith</span></li>
       </ul>
     </div>
-    <div class="card push s5">
-      <h2 class="label">Email</h2>
-      <ul class="stack">
-        <li><a class="big" href="mailto:jake@gatsik.com" style="text-decoration:none;overflow-wrap:anywhere">jake@gatsik.com</a></li>
-        <li><a class="more" href="#contact" style="display:inline-block">More ways to reach me</a></li>
+    <div class="card s5">
+      <h2 class="label">Contact</h2>
+      <ul class="links">
+        <li><a href="mailto:jake@gatsik.com"><span class="label">Email</span><b>jake@gatsik.com</b></a></li>
+        <li><a href="https://www.instagram.com/jakegatsik/"><span class="label">Instagram</span><b>@jakegatsik</b></a></li>
+        <li><a href="#contact"><span class="label">More</span><b>Contact page →</b></a></li>
       </ul>
     </div>
   </section>
@@ -159,6 +164,9 @@ main:focus{outline:none}
   .goal{display:flex;flex-direction:column;gap:.125rem;padding-top:.875rem;border-top:2px solid var(--ink)}
   .chips{display:flex;flex-wrap:wrap;gap:.5rem}
   .chips li{padding:.375rem .875rem;border-radius:999px;background:var(--bg);font-weight:700}
+  .classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  #page-about .card.push{justify-content:flex-start}
+  .classes li{display:flex;align-items:center;padding:.75rem 1rem;border-radius:.875rem;background:var(--bg);font-weight:700;line-height:1.3}
   .tiles{display:inline-flex;gap:.375rem}
   .tile{position:relative;display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:.625rem;background:var(--bg);border-bottom:3px solid var(--line);font-size:1.625rem;font-weight:800}
   .tile small{position:absolute;right:.3125rem;bottom:.0625rem;font-size:.6875rem;font-weight:700;color:var(--muted)}
@@ -169,68 +177,60 @@ main:focus{outline:none}
       <p class="lead soft">I'm Jake Gatsik, a high school student in New York and a member of the Class of 2029.</p>
     </header>
     <div class="card accent push s4">
-      <h2 class="label">Where I'm headed</h2>
+      <h2 class="label" style="font-size:1.125rem;letter-spacing:.08em">Where I'm headed</h2>
       <ul class="stack" style="gap:.875rem">
         <li class="goal"><span class="big">Study business</span><span>In college, after I graduate in 2029.</span></li>
-        <li class="goal"><span class="big">Start a business</span><span>One of my own, down the road.</span></li>
+        <li class="goal"><span class="big">Start a business</span><span>My long-term goal is to found and run my own company.</span></li>
       </ul>
     </div>
 
     <div class="card prose s7">
       <h2 class="label">Who I am</h2>
       <p>Business is the subject I care about most. I take AP Business, I joined FBLA this year, and I spent the summer of 2026 working at a marina, where I did dock work, helped customers and kept the grounds in shape.</p>
-      <p>Outside of class I play football and lacrosse for my school, and I golf on my own time. I also speak Spanish.</p>
-      <p>Right now I'm focused on doing well in school and learning as much as I can about business and money.</p>
+      <p>Outside of class I play varsity football, I'm trying out for my school's golf team, and I play lacrosse with friends. I've also been taking Spanish for four years.</p>
+      <p>Right now I'm focused on doing well in school, learning as much as I can about business and money, and preparing for college.</p>
     </div>
     <div class="card push s5">
-      <h2 class="label">Scrabble</h2>
-      <div class="stack" style="gap:.875rem">
-        <span class="tiles" role="img" aria-label="Letter tiles spelling JAKE: J is 8 points, A is 1, K is 5, E is 1">
-          <span class="tile" aria-hidden="true">J<small>8</small></span>
-          <span class="tile" aria-hidden="true">A<small>1</small></span>
-          <span class="tile" aria-hidden="true">K<small>5</small></span>
-          <span class="tile" aria-hidden="true">E<small>1</small></span>
-        </span>
-        <p class="soft">I play a lot of Scrabble. My first name is worth 15 points.</p>
-      </div>
-    </div>
-
-    <div class="card push s4">
-      <h2 class="label">In class</h2>
-      <ul class="chips">
-        <li>Math</li>
-        <li>AP Business</li>
+      <h2 class="label">Classes this year</h2>
+      <ul class="classes">
         <li>AP World History</li>
+        <li>AP Business</li>
+        <li>Honors English</li>
+        <li>Honors Algebra II</li>
+        <li>Honors Physics</li>
+        <li>Spanish</li>
       </ul>
     </div>
-    <div class="card push m6 s4">
-      <h2 class="label">Team</h2>
-      <div class="stack">
-        <p class="big">Jets</p>
-        <p class="soft">I'm a New York Jets fan, win or lose.</p>
-      </div>
-    </div>
-    <div class="card push m6 s4">
-      <h2 class="label">Music</h2>
-      <div class="stack">
-        <p class="big">On repeat</p>
-        <p class="soft">Usually hip-hop and rap, pop, or rock and alternative.</p>
-      </div>
-    </div>
-
     <div class="card push m6 s6">
-      <h2 class="label">Third sport</h2>
+      <h2 class="label">Athletics</h2>
       <div class="stack">
-        <p class="big">Golf</p>
-        <p class="soft">Played on my own time.</p>
+        <p class="big">Varsity football</p>
+        <p class="soft">As a sophomore, I was the only one in my class pulled up to the varsity team. I started every game of the season, and the team finished 8-3.</p>
       </div>
     </div>
     <div class="card push m6 s6">
       <h2 class="label">Languages</h2>
       <div class="stack">
-        <p class="big">Español</p>
-        <p class="soft">I speak Spanish.</p>
+        <p class="big">Spanish</p>
+        <p class="soft">I've been taking Spanish for four years, but I'm not completely fluent.</p>
       </div>
+    </div>
+
+    <div class="card push m6 s6">
+      <h2 class="label">Goals this year</h2>
+      <ul class="dots" style="margin-top:0">
+        <li>Keep an average above 93 in every class, all year.</li>
+        <li>Prepare for the SAT, with a goal of 1550.</li>
+        <li>Start a small business project of my own.</li>
+      </ul>
+    </div>
+    <div class="card push m6 s6">
+      <h2 class="label">Skills</h2>
+      <ul class="dots" style="margin-top:0">
+        <li>Customer service, from a summer helping boaters and customers at a marina.</li>
+        <li>Teamwork, from playing varsity football.</li>
+        <li>Time management, from balancing AP classes, football and FBLA.</li>
+      </ul>
     </div>
   </section>
 
@@ -256,7 +256,7 @@ main:focus{outline:none}
       <div class="entry">
         <h3>High school, New York</h3>
         <p class="meta">Class of 2029</p>
-        <p>Coursework includes Math, AP Business and AP World History.</p>
+        <p>Coursework includes AP World History, AP Business, Honors English, Honors Algebra II, Honors Physics and Spanish.</p>
       </div>
     </div>
     <div class="card s7">
@@ -279,12 +279,12 @@ main:focus{outline:none}
         <p class="meta">Member · joined 2026–27</p>
       </div>
       <div class="entry">
-        <h3>Football and lacrosse</h3>
-        <p class="meta">School teams · fall and spring seasons</p>
+        <h3>Varsity football</h3>
+        <p class="meta">School team · fall season</p>
       </div>
       <div class="entry">
-        <h3>Golf</h3>
-        <p class="meta">On my own time</p>
+        <h3>Newburgh Armory Unity Center</h3>
+        <p class="meta">Volunteer</p>
       </div>
     </div>
     <div class="card accent push s5">
@@ -295,13 +295,20 @@ main:focus{outline:none}
       </div>
     </div>
 
-    <div class="card todo m6 s6">
-      <h2 class="label">Skills · to add</h2>
-      <p class="soft">Your skills go here, such as software you use and things you're good at.</p>
+    <div class="card m6 s6">
+      <h2 class="label">Skills</h2>
+      <ul class="dots" style="margin-top:0">
+        <li>Customer service, from a summer helping boaters and customers at a marina.</li>
+        <li>Teamwork, from playing varsity football.</li>
+        <li>Time management, from balancing AP classes, football and FBLA.</li>
+      </ul>
     </div>
-    <div class="card todo m6 s6">
-      <h2 class="label">Awards · to add</h2>
-      <p class="soft">Your awards go here: the name of each award, who gave it and the year.</p>
+    <div class="card m6 s6">
+      <h2 class="label">Awards</h2>
+      <div class="entry">
+        <h3>Principal's List</h3>
+        <p class="meta">Freshman year and sophomore year</p>
+      </div>
     </div>
   </section>
 
@@ -309,7 +316,7 @@ main:focus{outline:none}
   <section class="page bento" id="page-activities" data-page="activities">
     <header class="card dark pagehead">
       <h1 class="page-title">Activities and awards</h1>
-      <p class="lead soft">One business club, two school teams and a third sport on the side.</p>
+      <p class="lead soft">A business club, varsity football, volunteering and a summer job.</p>
     </header>
 
     <div class="card accent push s7">
@@ -319,9 +326,12 @@ main:focus{outline:none}
         <p>Member since the 2026–27 school year. FBLA is a student organization for people who want to work in or run a business.</p>
       </div>
     </div>
-    <div class="card todo s5">
-      <h2 class="label">Awards · to add</h2>
-      <p class="soft">Your awards go here: the name of each award, who gave it and the year.</p>
+    <div class="card s5">
+      <h2 class="label">Awards</h2>
+      <div class="entry">
+        <h3>Principal's List</h3>
+        <p class="meta">Freshman year and sophomore year</p>
+      </div>
     </div>
 
     <div class="card push fact m6 s4">
@@ -332,28 +342,28 @@ main:focus{outline:none}
       </div>
     </div>
     <div class="card push fact m6 s4">
-      <h2 class="label">Sport</h2>
+      <h2 class="label">Volunteering</h2>
       <div class="stack">
-        <p class="big">Lacrosse <span class="tag">Spring</span></p>
-        <p class="soft">School team.</p>
+        <p class="big">Newburgh Armory Unity Center</p>
+        <p class="soft">I volunteer at this nonprofit community center.</p>
       </div>
     </div>
     <div class="card push fact s4">
-      <h2 class="label">Sport</h2>
+      <h2 class="label">Work</h2>
       <div class="stack">
-        <p class="big">Golf</p>
-        <p class="soft">On my own time.</p>
+        <p class="big">Marina</p>
+        <p class="soft">Summer 2026 on the docks, helping boaters and customers.</p>
       </div>
     </div>
   </section>
 
   <!-- ================= BLOG ================= -->
   <section class="page bento" id="page-blog" data-page="blog">
-    <header class="card dark pagehead s7">
+    <header class="card dark pagehead">
       <h1 class="page-title">Blog</h1>
       <p class="lead soft">No posts yet. The first one is coming soon.</p>
     </header>
-    <!-- To publish a post, copy this block above the "Post ideas" card and fill it in:
+    <!-- To publish a post, copy this block below the header and fill it in:
     <article class="card prose">
       <p class="label">Month Year</p>
       <h2 class="big">Post title</h2>
@@ -361,16 +371,6 @@ main:focus{outline:none}
       <p>Second paragraph.</p>
     </article>
     -->
-    <div class="card todo s5">
-      <h2 class="label">Post ideas · to add</h2>
-      <p class="soft">Starter ideas for a first post. Remove this card once you publish one.</p>
-      <ul class="dots" style="margin-top:0">
-        <li>What a summer working on the docks taught me</li>
-        <li>Why I joined FBLA</li>
-        <li>How I fit football, lacrosse and AP classes into one year</li>
-        <li>The most useful thing I've learned in AP Business so far</li>
-      </ul>
-    </div>
   </section>
 
   <!-- ================= CONTACT ================= -->
@@ -395,13 +395,9 @@ main:focus{outline:none}
       </div>
     </div>
 
-    <div class="card todo m6 s6">
-      <h2 class="label">LinkedIn · to add</h2>
-      <p class="soft">Your LinkedIn profile link goes here.</p>
-    </div>
-    <div class="card todo m6 s6">
-      <h2 class="label">Instagram · to add</h2>
-      <p class="soft">Your Instagram handle, or another social account, goes here.</p>
+    <div class="card push">
+      <h2 class="label">Instagram</h2>
+      <a class="big" href="https://www.instagram.com/jakegatsik/" style="align-self:flex-start;text-decoration:none;overflow-wrap:anywhere">@jakegatsik <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
